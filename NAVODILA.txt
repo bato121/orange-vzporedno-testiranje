@@ -1,0 +1,59 @@
+Orange - testiranje modelov na vseh jedrih
+==========================================
+
+Kaj naredi
+  Test and Score (Cross validation, Leave-one-out, Random sampling) razdeli
+  ucenje in testiranje po foldih na vsa jedra procesorja. Rezultati so enaki
+  kot brez popravka. Primer: Leave-one-out, 3 modeli, 12 niti: 30 s -> 5-7 s.
+
+Podprto
+  Orange 3.40 in 3.41 na Windows, namesceni ali prenosni (portable), v
+  katerem koli jeziku. Program ne kopira celih datotek, ampak spremembe
+  vnese v tvoje obstojece datoteke. Ce tvoje razlicice ne prepozna, ne
+  spremeni nicesar in to izpise.
+
+Namestitev
+  1. Zapri Orange.
+  2. Razpakiraj ta zip kamorkoli (npr. na namizje).
+  3. Dvoklikni namesti.bat.
+     Orange poisce sam (v %LOCALAPPDATA%\Programs\Orange, Program Files
+     ali v mapi nad to mapo). Ce ga ne najde, vpisi pot do mape,
+     kjer je python.exe (pri prenosni razlicici je to mapa Orange znotraj
+     razpakirane mape).
+     Pot lahko podas tudi rocno:  namesti.bat "D:\Programi\Orange"
+  4. Zazeni Orange. Prvo testiranje po zagonu je nekaj sekund pocasnejse,
+     ker se zaganjajo delovni procesi; ti nato ostanejo pripravljeni 30 min.
+
+  Ce Orange ni v Windows, ali brez .bat:
+     <pot do Orange>\python.exe namesti.py
+
+Odstranitev
+  Zapri Orange in dvoklikni odstrani.bat. Vrnjene bodo originalne datoteke
+  (shranjene kot *.py.orig-vzporedno).
+
+Preverjanje
+  namesti.bat --preveri   izpise, ali je popravek namescen.
+
+Nastavitve
+  Stevilo procesov omejis s spremenljivko okolja (v cmd), nato ponovno
+  zazeni Orange:
+     setx ORANGE_N_JOBS 6     najvec 6 procesov
+     setx ORANGE_N_JOBS 1     izklopi vzporednost
+
+Kaj se spremeni (v Lib\site-packages\Orange\)
+  evaluation\testing.py              vzporedno testiranje po foldih
+  data\domain.py                     popravek napake v Orangeu (RecursionError
+                                     po prenosu podatkov med procesi)
+  widgets\evaluate\owtestandscore.py ob odprtju Test and Score se procesi
+                                     zazenejo vnaprej
+
+Opombe
+  * Ce se Orange zaganja z bliznjico, preveri, da bliznjica kaze na isto
+    namestitev, ki si jo popravil (desni klik > Lastnosti > Cilj).
+  * Pri Orange, namescenem za vse uporabnike (Program Files), poganjaj
+    namesti.bat kot skrbnik.
+  * Posodobitev Orangea spremembe povozi; takrat namesti.bat zazeni znova.
+  * Test on train data in Test on test data ostaneta na enem jedru.
+  * Delovni procesi se ugasnejo, ko zapres Orange (tudi ce se Orange
+    sesuje ali ga ustavis v upravitelju opravil).
+  * Starejso razlicico tega popravka namesti.bat sam posodobi.
